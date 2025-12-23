@@ -121,6 +121,12 @@ fn udp_ecn(ecn: proto::EcnCodepoint) -> udp::EcnCodepoint {
     }
 }
 
+fn invert_packet(buffer: &mut [u8]) {
+    for byte in buffer {
+        *byte = !*byte;
+    }
+}
+
 /// Maximum number of datagrams processed in send/recv calls to make before moving on to other processing
 ///
 /// This helps ensure we don't starve anything when the CPU is slower than the link.
